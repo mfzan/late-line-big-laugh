@@ -36,10 +36,12 @@ def run():
         return fail("line is %d characters, over the %d limit" % (len(LINE), MAX_LEN))
     if not LINE.strip():
         return fail("line is blank")
+    if LINE != LINE.strip():
+        return fail("line has leading or trailing whitespace")
     if "\n" in LINE or "\r" in LINE:
         return fail("line must fit on one line")
 
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
